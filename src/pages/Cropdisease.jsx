@@ -78,7 +78,7 @@ function CropDisease() {
             const base64Image = await convertImageToBase64(selectedImage);
 
             const response = await fetch(
-                "http://localhost:8000/api/crop-disease",
+                "https://backend-ten-iota-43.vercel.app/api/crop-disease",
                 {
                     method: "POST",
 

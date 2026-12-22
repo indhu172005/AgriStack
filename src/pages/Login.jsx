@@ -32,7 +32,7 @@ function Login() {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:8000/api/auth/login",
+                "https://backend-ten-iota-43.vercel.app/api/auth/login",
                 {
                     method: "POST",
                     headers: {

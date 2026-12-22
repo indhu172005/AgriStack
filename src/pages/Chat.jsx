@@ -83,7 +83,7 @@ function ChatBox() {
             // Connect to Python Gemini API
 
             const response = await fetch(
-                "http://localhost:8000/api/chat",
+                "https://backend-ten-iota-43.vercel.app/api/chat",
                 {
                     method: "POST",
 

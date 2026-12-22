@@ -49,7 +49,7 @@ function Register() {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:8000/api/auth/register",
+                "https://backend-ten-iota-43.vercel.app/api/auth/register",
                 {
                     method: "POST",
 
