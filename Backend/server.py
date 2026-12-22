@@ -6,18 +6,22 @@ import secrets
 import hmac
 import re
 import base64
+import traceback
 
 from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from db import get_db_connection
 from google import genai
+from google.genai import types
+
+from db import get_db_connection
 
 
 # =========================================
-# LOAD ENVIRONMENT VARIABLES
+# ENVIRONMENT VARIABLES
 # =========================================
 
 def load_env():
@@ -46,17 +50,29 @@ load_env()
 
 
 # =========================================
-# GEMINI AI CONFIGURATION
+# GEMINI CONFIGURATION
 # =========================================
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-gemini_client = (
-    genai.Client(api_key=GEMINI_API_KEY)
-    if GEMINI_API_KEY else None
+GEMINI_MODEL = os.getenv(
+    "GEMINI_MODEL",
+    "gemini-2.5-flash"
 )
 
-GEMINI_MODEL = "gemini-3.5-flash-lite"
+gemini_client = None
+
+if GEMINI_API_KEY:
+
+    try:
+        gemini_client = genai.Client(
+            api_key=GEMINI_API_KEY
+        )
+
+    except Exception:
+
+        print("Gemini client initialization failed.", flush=True)
+        traceback.print_exc()
 
 
 # =========================================
@@ -71,7 +87,7 @@ app = FastAPI(
 
 
 # =========================================
-# CORS CONFIGURATION
+# CORS
 # =========================================
 
 app.add_middleware(
@@ -134,7 +150,7 @@ def verify_password(password, stored_hash):
 
 
 # =========================================
-# REQUEST JSON HELPER
+# JSON REQUEST HELPER
 # =========================================
 
 async def read_json(request, maximum_size=8 * 1024 * 1024):
@@ -145,9 +161,11 @@ async def read_json(request, maximum_size=8 * 1024 * 1024):
         raise ValueError("Invalid request size")
 
     try:
+
         data = json.loads(body.decode("utf-8"))
 
     except (json.JSONDecodeError, UnicodeDecodeError):
+
         raise ValueError("Invalid JSON format")
 
     if not isinstance(data, dict):
@@ -157,7 +175,34 @@ async def read_json(request, maximum_size=8 * 1024 * 1024):
 
 
 # =========================================
-# HOME API
+# GEMINI RESPONSE HELPER
+# =========================================
+
+def generate_ai_response(prompt, system_instruction):
+
+    if gemini_client is None:
+        raise RuntimeError("Gemini API key is not configured")
+
+    response = gemini_client.models.generate_content(
+        model=GEMINI_MODEL,
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            system_instruction=system_instruction,
+            temperature=0.7,
+            max_output_tokens=2048
+        )
+    )
+
+    answer = response.text
+
+    if not answer or not answer.strip():
+        raise RuntimeError("Gemini returned an empty response")
+
+    return answer.strip()
+
+
+# =========================================
+# HOME
 # =========================================
 
 @app.get("/")
@@ -166,7 +211,8 @@ def home():
     return {
         "success": True,
         "message": "AgriStack Server Running",
-        "gemini_configured": gemini_client is not None
+        "gemini_configured": gemini_client is not None,
+        "model": GEMINI_MODEL
     }
 
 
@@ -184,7 +230,7 @@ def health():
 
 
 # =========================================
-# USER REGISTRATION
+# REGISTER
 # =========================================
 
 @app.post("/api/auth/register")
@@ -319,15 +365,13 @@ async def register(request: Request):
 
         connection.commit()
 
-        user_id = cursor.lastrowid
-
         return JSONResponse(
             status_code=201,
             content={
                 "success": True,
                 "message": "Registration successful",
                 "user": {
-                    "id": user_id,
+                    "id": cursor.lastrowid,
                     "name": name,
                     "email": email,
                     "mobile": mobile
@@ -345,12 +389,13 @@ async def register(request: Request):
             }
         )
 
-    except Exception as error:
+    except Exception:
 
         if connection:
             connection.rollback()
 
-        print("Registration Error:", repr(error))
+        print("Registration Error:", flush=True)
+        traceback.print_exc()
 
         return JSONResponse(
             status_code=500,
@@ -370,7 +415,7 @@ async def register(request: Request):
 
 
 # =========================================
-# USER LOGIN
+# LOGIN
 # =========================================
 
 @app.post("/api/auth/login")
@@ -467,9 +512,10 @@ async def login(request: Request):
             }
         )
 
-    except Exception as error:
+    except Exception:
 
-        print("Login Error:", repr(error))
+        print("Login Error:", flush=True)
+        traceback.print_exc()
 
         return JSONResponse(
             status_code=500,
@@ -489,7 +535,7 @@ async def login(request: Request):
 
 
 # =========================================
-# GEMINI AI ASSISTANT
+# AGRISTACK AI CHAT
 # =========================================
 
 @app.post("/api/chat")
@@ -544,57 +590,41 @@ async def chat(request: Request):
             )
 
         system_instruction = """
-        You are AgriStack AI, an intelligent agriculture assistant.
+You are AgriStack AI, an intelligent agriculture assistant.
 
-        Your main purpose is to help farmers with reliable,
-        practical and understandable agricultural information.
+Your purpose is to help farmers with practical and reliable
+agricultural information.
 
-        YOUR KNOWLEDGE AREAS:
+Your knowledge areas include:
 
-        1. Crop cultivation and crop management.
-        2. Soil health and soil fertility.
-        3. Fertilizers and irrigation.
-        4. Crop pests and diseases.
-        5. Weather-related farming guidance.
-        6. Seed selection and harvesting.
-        7. Agricultural government schemes.
-        8. Market awareness and agricultural prices.
-        9. Sericulture and mulberry cultivation.
-        10. Mulberry silkworm rearing and silk production.
+1. Crop cultivation and management.
+2. Soil health and fertility.
+3. Fertilizers and irrigation.
+4. Crop pests and diseases.
+5. Weather-related farming guidance.
+6. Seed selection and harvesting.
+7. Government agriculture schemes.
+8. Agricultural market awareness.
+9. Sericulture and mulberry cultivation.
+10. Silkworm rearing and silk production.
 
-        RESPONSE INSTRUCTIONS:
+Response instructions:
 
-        - Support Tamil and English.
-        - Reply in the same language used by the farmer.
-        - Use simple language.
-        - Give practical step-by-step guidance.
-        - Use headings and bullet points where appropriate.
-        - Explain technical agricultural terms simply.
-        - Never invent government scheme details or subsidy amounts.
-        - Clearly mention uncertainty when information is limited.
-        - For serious crop disease problems, recommend local
-          agricultural experts for physical inspection.
-        - Stay focused on agriculture and farming questions.
-        """
+- Support both Tamil and English.
+- Reply in the same language as the farmer.
+- Use simple, understandable language.
+- Give practical step-by-step guidance.
+- Use headings and bullet points when useful.
+- Never invent government scheme details or subsidy amounts.
+- Explain uncertainty when information is limited.
+- Recommend local agricultural experts for serious crop problems.
+- Stay focused on agriculture and farming.
+"""
 
-        interaction = gemini_client.interactions.create(
-            model=GEMINI_MODEL,
-            input=message,
-            system_instruction=system_instruction,
-            store=False
+        answer = generate_ai_response(
+            message,
+            system_instruction
         )
-
-        answer = interaction.output_text
-
-        if not answer:
-
-            return JSONResponse(
-                status_code=502,
-                content={
-                    "success": False,
-                    "message": "Gemini returned an empty response"
-                }
-            )
 
         return {
             "success": True,
@@ -611,21 +641,22 @@ async def chat(request: Request):
             }
         )
 
-    except Exception as error:
+    except Exception:
 
-        print("Gemini Chat Error:", repr(error))
+        print("GEMINI CHAT ERROR:", flush=True)
+        traceback.print_exc()
 
         return JSONResponse(
             status_code=500,
             content={
                 "success": False,
-                "message": "Unable to generate an AI response. Please try again."
+                "message": "Gemini request failed. Check Vercel Runtime Logs."
             }
         )
 
 
 # =========================================
-# GEMINI CROP DISEASE IDENTIFICATION
+# CROP DISEASE IDENTIFICATION
 # =========================================
 
 @app.post("/api/crop-disease")
@@ -643,7 +674,10 @@ async def crop_disease(request: Request):
                 }
             )
 
-        data = await read_json(request, 8 * 1024 * 1024)
+        data = await read_json(
+            request,
+            8 * 1024 * 1024
+        )
 
         image_base64 = data.get("image", "")
         mime_type = data.get("mime_type", "")
@@ -732,111 +766,56 @@ async def crop_disease(request: Request):
             )
 
         prompt = """
-        You are AgriStack AI, an agricultural crop disease
-        identification assistant.
+Analyze the uploaded crop image as an agricultural expert.
 
-        Carefully examine the uploaded crop image.
+Identify:
 
-        IDENTIFICATION TASKS:
+1. Crop name.
+2. Possible disease or pest damage.
+3. Confidence level: High, Moderate, Low or Unable to assess.
+4. Visible symptoms.
+5. Suggested treatment and management.
+6. Prevention methods.
 
-        1. Crop Name:
-           Identify the crop or plant visible in the image.
+Important:
 
-        2. Possible Disease:
-           Identify the possible disease based on visible symptoms.
+- Analyze the actual uploaded image.
+- Consider nutrient deficiencies and environmental stress.
+- Do not invent pesticide dosages.
+- If the image is unclear, explain that.
+- If no plant is visible, say so.
+- Recommend local expert inspection when necessary.
+- Reply in Tamil or English based on the user's language.
 
-        3. Confidence:
-           Give a qualitative assessment:
-           High, Moderate, Low or Unable to assess.
+Return only valid JSON with these fields:
+crop, disease, confidence, symptoms, treatment, prevention.
+"""
 
-        4. Symptoms:
-           Describe the visible symptoms in simple language.
-
-        5. Treatment:
-           Suggest practical and responsible disease-management methods.
-
-        6. Prevention:
-           Explain how the farmer can prevent further damage.
-
-        IMPORTANT RULES:
-
-        - Analyze the actual uploaded image.
-        - Do not assume every damaged leaf has a disease.
-        - Consider pest damage, nutrient deficiencies and
-          environmental stress as alternatives.
-        - If the image does not show a plant, say so.
-        - If the image is unclear, request a clearer image.
-        - Never invent pesticide dosages.
-        - Recommend expert inspection when required.
-        - Support Tamil and English.
-
-        Return ONLY valid JSON in this format:
-
-        {
-            "crop": "Crop name or Unknown",
-            "disease": "Possible disease or Unable to identify",
-            "confidence": "High, Moderate, Low or Unable to assess",
-            "symptoms": "Visible symptoms",
-            "treatment": "Suggested management",
-            "prevention": "Prevention methods"
-        }
-        """
-
-        interaction = gemini_client.interactions.create(
-            model=GEMINI_MODEL,
-            input=[
-                {
-                    "type": "image",
-                    "data": image_base64,
-                    "mime_type": mime_type
-                },
-                {
-                    "type": "text",
-                    "text": prompt
-                }
-            ],
-            store=False
+        image_part = types.Part.from_bytes(
+            data=image_bytes,
+            mime_type=mime_type
         )
 
-        answer = interaction.output_text
+        response = gemini_client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=[
+                image_part,
+                prompt
+            ],
+            config=types.GenerateContentConfig(
+                temperature=0.3,
+                max_output_tokens=2048,
+                response_mime_type="application/json"
+            )
+        )
+
+        answer = response.text
 
         if not answer:
 
-            return JSONResponse(
-                status_code=502,
-                content={
-                    "success": False,
-                    "message": "Gemini returned an empty response"
-                }
-            )
+            raise RuntimeError("Gemini returned an empty image analysis")
 
-        answer = answer.strip()
-
-        if answer.startswith("```"):
-
-            answer = re.sub(
-                r"^```(?:json)?\s*",
-                "",
-                answer,
-                flags=re.IGNORECASE
-            )
-
-            answer = re.sub(
-                r"\s*```$",
-                "",
-                answer
-            )
-
-        start = answer.find("{")
-        end = answer.rfind("}")
-
-        if start == -1 or end == -1 or end < start:
-
-            raise ValueError(
-                "Gemini did not return a valid analysis format"
-            )
-
-        result = json.loads(answer[start:end + 1])
+        result = json.loads(answer)
 
         if not isinstance(result, dict):
 
@@ -855,7 +834,10 @@ async def crop_disease(request: Request):
 
         for field in required_fields:
 
-            value = result.get(field, "Unable to determine")
+            value = result.get(
+                field,
+                "Unable to determine"
+            )
 
             final_result[field] = (
                 value if isinstance(value, str) else str(value)
@@ -877,14 +859,15 @@ async def crop_disease(request: Request):
             }
         )
 
-    except Exception as error:
+    except Exception:
 
-        print("Crop Disease Analysis Error:", repr(error))
+        print("CROP DISEASE ERROR:", flush=True)
+        traceback.print_exc()
 
         return JSONResponse(
             status_code=500,
             content={
                 "success": False,
-                "message": "Unable to analyze the crop image. Please try again."
+                "message": "Crop analysis failed. Check Vercel Runtime Logs."
             }
         )
