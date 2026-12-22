@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/chat.css";
@@ -10,6 +11,9 @@ function ChatBox() {
     const [activeChatId, setActiveChatId] = useState(null);
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [loading, setLoading] = useState(false);
+
+    // Vercel backend URL
+    const API_URL = "https://backend-ten-iota-43.vercel.app";
 
     const suggestions = [
         "How to grow tomato plants?",
@@ -80,10 +84,10 @@ function ChatBox() {
 
         try {
 
-            // Connect to Python Gemini API
+            // Connect to deployed Python Gemini API
 
             const response = await fetch(
-                "https://backend-ten-iota-43.vercel.app/api/chat",
+                `${API_URL}/api/chat`,
                 {
                     method: "POST",
 
@@ -151,7 +155,7 @@ function ChatBox() {
                 id: Date.now() + 1,
                 sender: "ai",
                 text: error.message.includes("Failed to fetch")
-                    ? "Unable to connect to AgriStack server. Please check whether your Python backend is running."
+                    ? "Unable to connect to AgriStack server. Please check your internet connection and try again."
                     : `Sorry, I couldn't generate a response. ${error.message}`
             };
 
