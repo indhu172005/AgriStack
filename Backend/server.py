@@ -113,6 +113,26 @@ def verify_password(password, stored_hash):
 class AgriStackHandler(BaseHTTPRequestHandler):
 
     # =====================================
+    # CORS CONFIGURATION
+    # =====================================
+
+    def add_cors_headers(self):
+
+        origin = self.headers.get("Origin")
+
+        allowed_origins = [
+            "http://localhost:5173",
+            "https://agristack-9jxa.netlify.app"
+        ]
+
+        if origin in allowed_origins:
+            self.send_header("Access-Control-Allow-Origin", origin)
+
+        self.send_header("Vary", "Origin")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
+    # =====================================
     # JSON RESPONSE
     # =====================================
 
@@ -124,34 +144,10 @@ class AgriStackHandler(BaseHTTPRequestHandler):
         ).encode("utf-8")
 
         self.send_response(status)
-
-        self.send_header(
-            "Content-Type",
-            "application/json; charset=utf-8"
-        )
-
-        self.send_header(
-            "Access-Control-Allow-Origin",
-            "http://localhost:5173"
-        )
-
-        self.send_header(
-            "Access-Control-Allow-Methods",
-            "GET, POST, OPTIONS"
-        )
-
-        self.send_header(
-            "Access-Control-Allow-Headers",
-            "Content-Type"
-        )
-
-        self.send_header(
-            "Content-Length",
-            str(len(response))
-        )
-
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.add_cors_headers()
+        self.send_header("Content-Length", str(len(response)))
         self.end_headers()
-
         self.wfile.write(response)
 
     # =====================================
@@ -172,28 +168,13 @@ class AgriStackHandler(BaseHTTPRequestHandler):
         return json.loads(body.decode("utf-8"))
 
     # =====================================
-    # CORS
+    # CORS PREFLIGHT
     # =====================================
 
     def do_OPTIONS(self):
 
         self.send_response(204)
-
-        self.send_header(
-            "Access-Control-Allow-Origin",
-            "http://localhost:5173"
-        )
-
-        self.send_header(
-            "Access-Control-Allow-Methods",
-            "GET, POST, OPTIONS"
-        )
-
-        self.send_header(
-            "Access-Control-Allow-Headers",
-            "Content-Type"
-        )
-
+        self.add_cors_headers()
         self.end_headers()
 
     # =====================================
@@ -971,10 +952,10 @@ class AgriStackHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
 
-    PORT = 8000
+    PORT = int(os.environ.get("PORT", 8000))
 
     server = ThreadingHTTPServer(
-        ("localhost", PORT),
+        ("0.0.0.0", PORT),
         AgriStackHandler
     )
 
@@ -982,8 +963,7 @@ if __name__ == "__main__":
     print("       AGRISTACK SERVER")
     print("===================================")
 
-    print(f"Server running at http://localhost:{PORT}")
-
+    print(f"Server running on port {PORT}")
     print("Registration: /api/auth/register")
     print("Login:        /api/auth/login")
     print("Gemini Chat:  /api/chat")
@@ -997,13 +977,8 @@ if __name__ == "__main__":
     print("===================================")
 
     try:
-
         server.serve_forever()
-
     except KeyboardInterrupt:
-
         print("\nAgriStack Server Stopped")
-
     finally:
-
         server.server_close()
