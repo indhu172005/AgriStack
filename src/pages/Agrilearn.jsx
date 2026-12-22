@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../styles/AgriLearn.css";
+import "../styles/Agrilearn.css";
 
 function AgriLearn() {
 

@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import "../styles/cropguide.css";
+import "../styles/Cropguide.css";
 
 function CropGuidance() {
 
