@@ -1,0 +1,488 @@
+/* ============================
+   AGRILEARN MAIN PAGE
+============================ */
+
+.agrilearn-page {
+    min-height: 100vh;
+    padding: 45px 7%;
+    background: #f5f8f3;
+    font-family: "Poppins", sans-serif;
+    color: #263d2e;
+}
+
+
+/* ============================
+   HEADER
+============================ */
+
+.agrilearn-header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 40px;
+}
+
+.agrilearn-tag {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #e1eddf;
+    color: #347849;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.agrilearn-header h1 {
+    font-size: 42px;
+    color: #20482f;
+    margin: 17px 0 12px;
+    font-weight: 700;
+}
+
+.agrilearn-header p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #7c897e;
+}
+
+
+/* ============================
+   SEARCH
+============================ */
+
+.agrilearn-search {
+    max-width: 600px;
+    margin: 0 auto 45px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 20px;
+    background: #ffffff;
+    border: 1px solid #e2eae0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(30, 70, 43, 0.04);
+    transition: 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: #438454;
+    box-shadow: 0 5px 20px rgba(30, 70, 43, 0.1);
+}
+
+.search-box i {
+    color: #39804d;
+    font-size: 17px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #263d2e;
+}
+
+
+/* ============================
+   CATEGORIES
+============================ */
+
+.category-section {
+    margin-bottom: 45px;
+}
+
+.category-section h2 {
+    font-size: 21px;
+    color: #244b32;
+    margin-bottom: 20px;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category-btn {
+    padding: 11px 18px;
+    border: 1px solid #dce7da;
+    background: #ffffff;
+    color: #657569;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.category-btn:hover {
+    border-color: #38804c;
+    color: #287444;
+}
+
+.category-btn.active {
+    background: #287444;
+    color: #ffffff;
+    border-color: #287444;
+    box-shadow: 0 5px 15px rgba(40, 116, 68, 0.17);
+}
+
+
+/* ============================
+   VIDEO SECTION
+============================ */
+
+.video-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.video-section-heading h2 {
+    font-size: 23px;
+    color: #244b32;
+    margin-bottom: 8px;
+}
+
+.video-section-heading p {
+    font-size: 13px;
+    color: #89958b;
+}
+
+.video-count {
+    padding: 9px 15px;
+    background: #e3efe1;
+    color: #347849;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ============================
+   VIDEO GRID
+============================ */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.video-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5ece3;
+    border-radius: 17px;
+    transition: 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(35, 76, 46, 0.1);
+}
+
+
+/* ============================
+   VIDEO THUMBNAIL
+============================ */
+
+.video-thumbnail {
+    height: 190px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(135deg, #245d39, #7b9d61);
+    overflow: hidden;
+}
+
+.video-thumbnail::before,
+.video-thumbnail::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.video-thumbnail::before {
+    width: 180px;
+    height: 180px;
+    top: -70px;
+    left: -40px;
+}
+
+.video-thumbnail::after {
+    width: 230px;
+    height: 230px;
+    bottom: -150px;
+    right: -60px;
+}
+
+.thumbnail-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+}
+
+.thumbnail-content i {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    color: #287444;
+    border-radius: 50%;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.video-card:hover .thumbnail-content i {
+    transform: scale(1.12);
+}
+
+.thumbnail-content span {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 5px 9px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 11px;
+    z-index: 2;
+}
+
+
+/* ============================
+   VIDEO CARD CONTENT
+============================ */
+
+.video-card-content {
+    padding: 22px;
+}
+
+.video-category {
+    display: inline-block;
+    padding: 6px 11px;
+    background: #eaf3e8;
+    color: #39804d;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.video-card-content h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #284b34;
+    margin: 13px 0 9px;
+}
+
+.video-card-content p {
+    min-height: 55px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #829087;
+}
+
+.watch-video-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #287444;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.watch-video-btn:hover {
+    background: #1c5632;
+    transform: translateY(-2px);
+}
+
+
+/* ============================
+   NO VIDEOS
+============================ */
+
+.no-videos {
+    grid-column: 1 / -1;
+    padding: 60px 20px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 15px;
+}
+
+.no-videos i {
+    font-size: 40px;
+    color: #9db5a0;
+    margin-bottom: 15px;
+}
+
+.no-videos h3 {
+    color: #34543d;
+    margin-bottom: 8px;
+}
+
+.no-videos p {
+    color: #89958b;
+    font-size: 13px;
+}
+
+
+/* ============================
+   VIDEO MODAL
+============================ */
+
+.video-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 25, 15, 0.8);
+    backdrop-filter: blur(6px);
+}
+
+.video-modal {
+    width: 100%;
+    max-width: 850px;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 17px;
+    animation: modalAppear 0.3s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.video-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.video-modal-header h3 {
+    font-size: 19px;
+    color: #244b32;
+}
+
+.close-video-btn {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f5ef;
+    color: #34543d;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.close-video-btn:hover {
+    background: #fcebea;
+    color: #c64a43;
+}
+
+.video-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000000;
+    border-radius: 12px;
+}
+
+.video-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.modal-description {
+    margin-top: 15px;
+    color: #78857b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ============================
+   RESPONSIVE DESIGN
+============================ */
+
+@media (max-width: 1000px) {
+
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .agrilearn-page {
+        padding: 30px 5%;
+    }
+
+    .agrilearn-header h1 {
+        font-size: 32px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .video-modal {
+        padding: 15px;
+    }
+
+    .video-modal-header h3 {
+        font-size: 15px;
+    }
+
+}

@@ -1,0 +1,316 @@
+
+.soil-page {
+    min-height: 100vh;
+    background: #f4f8f2;
+    padding-bottom: 60px;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Hero */
+
+.soil-hero {
+    min-height: 260px;
+    padding: 55px 9%;
+    background: linear-gradient(120deg, #123d2a, #267747);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.soil-tag {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c5e9cb;
+    font-weight: 600;
+}
+
+.soil-hero h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.soil-hero p {
+    max-width: 620px;
+    line-height: 1.8;
+    color: #e2f1e4;
+}
+
+.soil-hero-icon {
+    font-size: 100px;
+}
+
+/* Main Container */
+
+.soil-container {
+    width: 82%;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+/* Information */
+
+.soil-info {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.soil-info h2,
+.soil-form h2,
+.soil-result h2 {
+    color: #1d5b36;
+    margin-bottom: 12px;
+}
+
+.soil-info p {
+    color: #68766d;
+    line-height: 1.8;
+}
+
+.soil-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.soil-benefits div {
+    background: #edf7ed;
+    padding: 15px;
+    border-radius: 9px;
+    color: #286b40;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Form */
+
+.soil-form {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.soil-subtitle {
+    color: #87918a;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.soil-input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.soil-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.soil-field label {
+    color: #344b3b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.soil-field input,
+.soil-field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce7dd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #fbfdfb;
+    box-sizing: border-box;
+}
+
+.soil-field input:focus,
+.soil-field select:focus {
+    border-color: #359354;
+    box-shadow: 0 0 0 3px rgba(53, 147, 84, 0.1);
+}
+
+.soil-full {
+    grid-column: 1 / -1;
+}
+
+/* Buttons */
+
+.soil-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.soil-actions button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.soil-actions button:first-child {
+    background: #237642;
+    color: white;
+}
+
+.soil-actions button:first-child:hover {
+    background: #16572e;
+    transform: translateY(-2px);
+}
+
+.soil-actions button:last-child {
+    background: #e9eee9;
+    color: #344b3b;
+}
+
+.soil-actions button:last-child:hover {
+    background: #dce6dc;
+}
+
+/* Results */
+
+.soil-result {
+    margin-top: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.soil-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    color: #53675a;
+    margin: 20px 0;
+}
+
+.soil-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.soil-result-card {
+    padding: 20px;
+    background: #f6faf6;
+    border: 1px solid #e1eee2;
+    border-radius: 12px;
+}
+
+.soil-result-card h3 {
+    color: #245d38;
+    font-size: 16px;
+}
+
+.soil-status {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 10px 0;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.soil-status.warning {
+    background: #fff0db;
+    color: #a65d08;
+}
+
+.soil-status.good {
+    background: #dff4e4;
+    color: #237642;
+}
+
+.soil-status.medium {
+    background: #e6efff;
+    color: #315d9a;
+}
+
+.soil-result-card p {
+    color: #68766d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.soil-disclaimer {
+    background: #fff8e9;
+    border-left: 4px solid #e4a63b;
+    padding: 17px;
+    margin-top: 25px;
+    color: #795c24;
+    font-size: 13px;
+    line-height: 1.7;
+    border-radius: 6px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .soil-hero {
+        padding: 40px 7%;
+    }
+
+    .soil-hero h1 {
+        font-size: 28px;
+    }
+
+    .soil-hero-icon {
+        font-size: 65px;
+    }
+
+    .soil-container {
+        width: 90%;
+    }
+
+    .soil-benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .soil-input-grid,
+    .soil-result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .soil-full {
+        grid-column: auto;
+    }
+
+    .soil-form {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .soil-hero-icon {
+        display: none;
+    }
+
+    .soil-benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .soil-actions {
+        flex-direction: column;
+    }
+
+    .soil-summary {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

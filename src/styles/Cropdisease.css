@@ -1,0 +1,1188 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* =====================================================
+   AGRISTACK CROP DISEASE DETECTION
+   PREMIUM ORGANIC AGRITECH DESIGN
+===================================================== */
+
+/* ==============================
+   01. DESIGN VARIABLES
+================================ */
+
+.crop-disease-page {
+  --disease-green: #285943;
+  --disease-dark: #173d32;
+  --disease-deep: #102d25;
+
+  --disease-sage: #95af8e;
+  --disease-sage-light: #eaf2e5;
+
+  --disease-lime: #d4e89b;
+  --disease-orange: #c87950;
+
+  --disease-cream: #faf8f2;
+  --disease-sand: #f1ebdf;
+  --disease-white: #ffffff;
+
+  --disease-text: #26332d;
+  --disease-muted: #77847a;
+  --disease-border: #e2e9df;
+
+  --disease-shadow:
+    0 12px 35px rgba(24, 62, 42, 0.06);
+
+  --disease-shadow-hover:
+    0 22px 45px rgba(24, 62, 42, 0.11);
+
+  min-height: 100vh;
+
+  padding: 65px 7% 95px;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(149, 175, 142, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      #faf8f2,
+      #f1f5ed
+    );
+
+  color: var(--disease-text);
+
+  font-family: "DM Sans", sans-serif;
+
+  overflow-x: hidden;
+}
+
+.crop-disease-page *,
+.crop-disease-page *::before,
+.crop-disease-page *::after {
+  box-sizing: border-box;
+}
+
+
+/* ==============================
+   02. PAGE HEADER
+================================ */
+
+.disease-header {
+  max-width: 780px;
+
+  margin: 0 auto 50px;
+
+  text-align: center;
+
+  animation: diseaseFadeDown 0.7s ease both;
+}
+
+
+/* HEADER TAG */
+
+.disease-tag {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 11px 22px;
+
+  background: #e9f1e3;
+
+  color: #47744f;
+
+  border: 1px solid #d2e2cc;
+
+  border-radius: 50px;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+
+/* MAIN HEADING */
+
+.disease-header h1 {
+  font-family: "Outfit", sans-serif;
+
+  font-size: clamp(32px, 4.5vw, 49px);
+
+  font-weight: 800;
+
+  line-height: 1.15;
+
+  letter-spacing: -1.5px;
+
+  color: var(--disease-dark);
+
+  margin: 22px 0 17px;
+}
+
+
+/* HEADER DESCRIPTION */
+
+.disease-header p {
+  max-width: 650px;
+
+  margin: auto;
+
+  color: var(--disease-muted);
+
+  font-size: 15px;
+
+  line-height: 1.9;
+}
+
+
+/* ==============================
+   03. MAIN CONTAINER
+================================ */
+
+.disease-container {
+  position: relative;
+
+  max-width: 1050px;
+
+  margin: auto;
+
+  padding: 40px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  border: 1px solid rgba(216, 229, 216, 0.9);
+
+  border-radius: 34px;
+
+  box-shadow:
+    0 22px 65px rgba(25, 75, 42, 0.08),
+    0 5px 15px rgba(25, 75, 42, 0.03);
+
+  animation: diseaseFadeUp 0.75s ease both;
+}
+
+
+/* ==============================
+   04. IMAGE UPLOAD AREA
+================================ */
+
+.upload-section {
+  position: relative;
+
+  padding: 60px 30px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(212, 232, 155, 0.19),
+      transparent 65%
+    ),
+    #f6f9f2;
+
+  border: 2px dashed #b7cdb3;
+
+  border-radius: 27px;
+
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease,
+    transform 0.35s ease;
+
+  overflow: hidden;
+}
+
+
+/* DECORATIVE CORNERS */
+
+.upload-section::before,
+.upload-section::after {
+  content: "";
+
+  position: absolute;
+
+  width: 160px;
+  height: 160px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.upload-section::before {
+  top: -105px;
+  left: -65px;
+
+  background: rgba(149, 175, 142, 0.10);
+}
+
+.upload-section::after {
+  right: -70px;
+  bottom: -110px;
+
+  background: rgba(200, 121, 80, 0.07);
+}
+
+.upload-section:hover,
+.upload-section:focus-within {
+  border-color: #648d6d;
+
+  background-color: #f0f6eb;
+}
+
+
+/* ==============================
+   05. UPLOAD ICON
+================================ */
+
+.upload-icon {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 86px;
+  height: 86px;
+
+  margin: 0 auto 24px;
+
+  background: linear-gradient(
+    145deg,
+    #e1efdc,
+    #f2f8ee
+  );
+
+  color: var(--disease-green);
+
+  border: 1px solid #d6e6d0;
+
+  border-radius: 28px;
+
+  font-size: 37px;
+
+  box-shadow:
+    0 12px 25px rgba(44, 99, 53, 0.07);
+
+  transition: transform 0.35s ease;
+}
+
+.upload-section:hover .upload-icon {
+  transform: translateY(-5px) rotate(-5deg);
+}
+
+
+/* ==============================
+   06. UPLOAD TEXT
+================================ */
+
+.upload-section h2 {
+  position: relative;
+
+  z-index: 1;
+
+  font-family: "Outfit", sans-serif;
+
+  color: var(--disease-dark);
+
+  font-size: 25px;
+
+  font-weight: 800;
+
+  margin-bottom: 13px;
+}
+
+.upload-section p {
+  position: relative;
+
+  z-index: 1;
+
+  max-width: 520px;
+
+  margin: 0 auto 28px;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+
+  color: var(--disease-muted);
+}
+
+
+/* ==============================
+   07. UPLOAD BUTTON
+================================ */
+
+.upload-button {
+  position: relative;
+
+  z-index: 1;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 11px;
+
+  min-height: 51px;
+
+  padding: 15px 30px;
+
+  background: var(--disease-green);
+
+  color: white;
+
+  border: 1px solid transparent;
+
+  border-radius: 50px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 25px rgba(33, 103, 62, 0.17);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.upload-button:hover {
+  background: var(--disease-dark);
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 14px 28px rgba(33, 103, 62, 0.22);
+}
+
+.upload-button:active {
+  transform: scale(0.97);
+}
+
+
+/* ==============================
+   08. UPLOAD INFO
+================================ */
+
+.upload-info {
+  position: relative;
+
+  z-index: 1;
+
+  display: block;
+
+  margin-top: 23px;
+
+  color: #87968a;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+/* ==============================
+   09. IMAGE PREVIEW
+================================ */
+
+.image-preview-section {
+  margin-top: 35px;
+
+  padding: 30px;
+
+  background: #f8faf6;
+
+  border: 1px solid var(--disease-border);
+
+  border-radius: 27px;
+}
+
+.image-preview-section h3 {
+  font-family: "Outfit", sans-serif;
+
+  font-size: 21px;
+
+  font-weight: 700;
+
+  margin-bottom: 23px;
+
+  color: var(--disease-dark);
+}
+
+
+/* IMAGE CONTAINER */
+
+.image-preview {
+  position: relative;
+
+  width: 100%;
+
+  max-width: 520px;
+
+  height: 320px;
+
+  margin: auto;
+
+  overflow: hidden;
+
+  background: #e7eee3;
+
+  border: 1px solid #d9e6d5;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 10px 30px rgba(28, 79, 42, 0.07);
+}
+
+.image-preview img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* ==============================
+   10. IMAGE ACTION BUTTONS
+================================ */
+
+.image-actions {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  margin-top: 28px;
+}
+
+
+/* COMMON BUTTON DESIGN */
+
+.analyze-button,
+.remove-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 50px;
+
+  padding: 15px 27px;
+
+  border: 1px solid transparent;
+
+  border-radius: 50px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* ANALYZE BUTTON */
+
+.analyze-button {
+  background: var(--disease-green);
+
+  color: white;
+
+  box-shadow:
+    0 8px 22px rgba(33, 103, 62, 0.14);
+}
+
+.analyze-button:hover:not(:disabled) {
+  background: var(--disease-dark);
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 13px 27px rgba(33, 103, 62, 0.20);
+}
+
+
+/* REMOVE BUTTON */
+
+.remove-button {
+  background: #fbebe5;
+
+  color: #aa543e;
+
+  border-color: #f1d5cb;
+}
+
+.remove-button:hover:not(:disabled) {
+  background: #f6ddd3;
+
+  transform: translateY(-3px);
+}
+
+
+/* DISABLED BUTTONS */
+
+.analyze-button:disabled,
+.remove-button:disabled,
+.upload-button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* ==============================
+   11. ERROR MESSAGE
+================================ */
+
+.disease-error {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 12px;
+
+  margin-top: 24px;
+
+  padding: 17px 21px;
+
+  background: #fff0ed;
+
+  color: #b3473f;
+
+  border: 1px solid #f4d0c9;
+
+  border-radius: 17px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  line-height: 1.7;
+}
+
+
+/* ==============================
+   12. DISEASE RESULT
+================================ */
+
+.disease-result {
+  margin-top: 40px;
+
+  padding: 35px;
+
+  background: linear-gradient(
+    145deg,
+    #f6f9f2,
+    #fdfdf9
+  );
+
+  border: 1px solid #dfe9dc;
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 12px 35px rgba(25, 75, 42, 0.04);
+
+  animation: diseaseResultAppear 0.6s ease both;
+}
+
+
+/* ==============================
+   13. RESULT HEADING
+================================ */
+
+.result-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding-bottom: 23px;
+
+  border-bottom: 1px solid #e0e9dc;
+}
+
+.result-heading i {
+  display: grid;
+
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  color: var(--disease-green);
+
+  background: #e3efdf;
+
+  border-radius: 16px;
+
+  font-size: 24px;
+}
+
+.result-heading h2 {
+  font-family: "Outfit", sans-serif;
+
+  color: var(--disease-dark);
+
+  font-size: 26px;
+
+  font-weight: 800;
+
+  line-height: 1.3;
+}
+
+
+/* ==============================
+   14. RESULT DETAILS GRID
+================================ */
+
+.result-details {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin: 28px 0;
+}
+
+
+/* RESULT CARD */
+
+.result-card {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 27px 20px;
+
+  background: white;
+
+  border: 1px solid #e4ebdf;
+
+  border-radius: 23px;
+
+  text-align: center;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+/* ALTERNATING COLOR */
+
+.result-card:nth-child(3n + 2) {
+  background: #edf3e8;
+}
+
+.result-card:nth-child(3n + 3) {
+  background: #fbf1e7;
+}
+
+
+/* HOVER */
+
+.result-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #c7d8c0;
+
+  box-shadow: var(--disease-shadow-hover);
+}
+
+
+/* CARD LABEL */
+
+.result-card span {
+  display: block;
+
+  margin-bottom: 13px;
+
+  color: #7d8b7f;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  line-height: 1.6;
+}
+
+
+/* CARD VALUE */
+
+.result-card h3 {
+  font-family: "Outfit", sans-serif;
+
+  color: var(--disease-green);
+
+  font-size: 21px;
+
+  font-weight: 800;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   15. RESULT INFORMATION GRID
+================================ */
+
+.result-information {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* INFORMATION CARD */
+
+.information-item {
+  min-width: 0;
+
+  padding: 26px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4ebe1;
+
+  border-radius: 23px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.information-item:hover {
+  transform: translateY(-5px);
+
+  box-shadow: var(--disease-shadow);
+}
+
+
+/* INFORMATION HEADING */
+
+.information-item h3 {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--disease-green);
+
+  font-family: "Outfit", sans-serif;
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  margin-bottom: 17px;
+}
+
+
+/* INFORMATION TEXT */
+
+.information-item p {
+  color: var(--disease-muted);
+
+  font-size: 13px;
+
+  line-height: 1.9;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   16. RESULT DISCLAIMER
+================================ */
+
+.result-disclaimer {
+  margin-top: 30px;
+
+  padding: 20px 23px;
+
+  color: #8b6b33;
+
+  background: #fff8e9;
+
+  border: 1px solid #f3e4bd;
+
+  border-left: 5px solid #d8ad57;
+
+  border-radius: 16px;
+
+  font-size: 12px;
+
+  line-height: 1.85;
+}
+
+
+/* ==============================
+   17. FOCUS ACCESSIBILITY
+================================ */
+
+.crop-disease-page button:focus-visible,
+.crop-disease-page input:focus-visible,
+.crop-disease-page label:focus-visible {
+  outline: 3px solid #a0ca8e;
+
+  outline-offset: 4px;
+}
+
+
+/* ==============================
+   18. TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+
+  .crop-disease-page {
+    padding: 50px 5% 75px;
+  }
+
+  .disease-header {
+    margin-bottom: 38px;
+  }
+
+  .disease-container {
+    padding: 30px;
+
+    border-radius: 28px;
+  }
+
+  .upload-section {
+    padding: 45px 25px;
+  }
+
+  .result-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .result-information {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ==============================
+   19. MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+  .crop-disease-page {
+    padding: 35px 4% 60px;
+  }
+
+  .disease-header {
+    margin-bottom: 30px;
+  }
+
+  .disease-tag {
+    font-size: 9px;
+
+    padding: 10px 16px;
+
+    letter-spacing: 1px;
+  }
+
+  .disease-header h1 {
+    font-size: 31px;
+
+    letter-spacing: -0.8px;
+
+    margin: 19px 0 14px;
+  }
+
+  .disease-header p {
+    font-size: 13px;
+
+    line-height: 1.8;
+  }
+
+  .disease-container {
+    padding: 18px;
+
+    border-radius: 23px;
+  }
+
+  /* UPLOAD */
+
+  .upload-section {
+    padding: 35px 17px;
+
+    border-radius: 20px;
+  }
+
+  .upload-icon {
+    width: 67px;
+    height: 67px;
+
+    font-size: 29px;
+
+    border-radius: 21px;
+  }
+
+  .upload-section h2 {
+    font-size: 21px;
+  }
+
+  .upload-section p {
+    font-size: 12px;
+  }
+
+  .upload-button {
+    padding: 14px 24px;
+
+    font-size: 12px;
+  }
+
+  .upload-info {
+    font-size: 11px;
+  }
+
+  /* IMAGE PREVIEW */
+
+  .image-preview-section {
+    margin-top: 23px;
+
+    padding: 20px;
+
+    border-radius: 20px;
+  }
+
+  .image-preview-section h3 {
+    font-size: 19px;
+  }
+
+  .image-preview {
+    height: 250px;
+
+    border-radius: 17px;
+  }
+
+  /* BUTTONS */
+
+  .image-actions {
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .analyze-button,
+  .remove-button {
+    width: 100%;
+
+    font-size: 13px;
+  }
+
+  /* RESULT */
+
+  .disease-result {
+    margin-top: 28px;
+
+    padding: 22px;
+
+    border-radius: 23px;
+  }
+
+  .result-heading h2 {
+    font-size: 21px;
+  }
+
+  .result-heading i {
+    width: 42px;
+    height: 42px;
+
+    font-size: 20px;
+  }
+
+  .result-details,
+  .result-information {
+    grid-template-columns: 1fr;
+
+    gap: 13px;
+  }
+
+  .result-card {
+    padding: 22px;
+
+    border-radius: 17px;
+  }
+
+  .information-item {
+    padding: 21px;
+
+    border-radius: 18px;
+  }
+
+  .information-item h3 {
+    font-size: 16px;
+  }
+
+  .information-item p {
+    font-size: 12px;
+  }
+
+  .result-disclaimer {
+    padding: 17px;
+
+    font-size: 11px;
+  }
+
+}
+
+
+/* ==============================
+   20. SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+
+  .crop-disease-page {
+    padding: 25px 12px 50px;
+  }
+
+  .disease-header h1 {
+    font-size: 27px;
+  }
+
+  .disease-container {
+    padding: 13px;
+  }
+
+  .upload-section {
+    padding: 29px 12px;
+  }
+
+  .upload-section h2 {
+    font-size: 19px;
+  }
+
+  .image-preview {
+    height: 210px;
+  }
+
+  .disease-result {
+    padding: 16px;
+  }
+
+  .result-heading h2 {
+    font-size: 19px;
+  }
+
+}
+
+
+/* ==============================
+   21. ANIMATIONS
+================================ */
+
+@keyframes diseaseFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-17px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes diseaseFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes diseaseResultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ==============================
+   22. REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .crop-disease-page *,
+  .crop-disease-page *::before,
+  .crop-disease-page *::after {
+    animation: none !important;
+
+    transition: none !important;
+
+    scroll-behavior: auto !important;
+  }
+
+}

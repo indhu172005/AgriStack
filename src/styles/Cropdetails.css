@@ -1,0 +1,141 @@
+.crop-details {
+    min-height: 100vh;
+    background: #f5f8f2;
+    padding: 40px 8%;
+}
+
+/* Back Button */
+
+.back-button {
+    display: inline-block;
+    text-decoration: none;
+    color: #245c32;
+    font-weight: 600;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.back-button:hover {
+    color: #398c4b;
+}
+
+/* Crop Header */
+
+.crop-details-header {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    margin-bottom: 30px;
+}
+
+.crop-details-header img {
+    width: 350px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.crop-intro {
+    flex: 1;
+}
+
+.crop-intro h1 {
+    font-size: 34px;
+    color: #245c32;
+    margin: 12px 0;
+}
+
+.crop-intro p {
+    color: #555;
+    line-height: 1.7;
+}
+
+.details-category {
+    background: #e2f2e5;
+    color: #245c32;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.scientific-name {
+    font-style: italic;
+    color: #777 !important;
+}
+
+/* Information Sections */
+
+.details-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.details-section h2 {
+    color: #245c32;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.details-section p {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.details-section b {
+    color: #333;
+}
+
+.details-section ul {
+    padding-left: 25px;
+}
+
+.details-section li {
+    color: #555;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* Loading and Error */
+
+.details-loading,
+.details-error {
+    text-align: center;
+    margin-top: 100px;
+    color: #245c32;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .crop-details {
+        padding: 25px 5%;
+    }
+
+    .crop-details-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .crop-details-header img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .crop-intro h1 {
+        font-size: 28px;
+    }
+
+    .details-section h2 {
+        font-size: 19px;
+    }
+
+}

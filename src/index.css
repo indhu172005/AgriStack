@@ -1,0 +1,635 @@
+
+                                         /* login */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================================
+   LOGIN BACKGROUND
+========================================= */
+
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+
+    background:
+        linear-gradient(
+            rgba(5, 20, 12, 0.58),
+            rgba(5, 20, 12, 0.68)
+        ),
+        url("/agri-ai-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.login-card {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 460px;
+
+    padding: 38px 40px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35);
+
+    animation: cardShow 0.8s ease;
+}
+
+/* CARD ANIMATION */
+
+@keyframes cardShow {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.login-logo img {
+    width: 175px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-heading h1 {
+    color: #ffffff;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+
+    letter-spacing: 0.3px;
+}
+
+.login-heading p {
+    color: #e5f5e9;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   INPUT GROUP
+========================================= */
+
+.login-input-group {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 21px;
+}
+
+.login-input-group label {
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 9px;
+}
+
+.login-input-group input {
+    width: 100%;
+
+    padding: 14px 15px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    background: rgba(255, 255, 255, 0.13);
+
+    color: #ffffff;
+
+    outline: none;
+
+    font-size: 12px;
+
+    transition: all 0.3s ease;
+}
+
+.login-input-group input::placeholder {
+    color: #d1e4d5;
+}
+
+.login-input-group input:focus {
+    border-color: #4ade80;
+
+    background: rgba(255, 255, 255, 0.19);
+
+    box-shadow:
+        0 0 0 4px rgba(74, 222, 128, 0.13);
+}
+
+/* =========================================
+   PASSWORD FIELD
+========================================= */
+
+.password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field input {
+    padding-right: 70px;
+}
+
+.password-toggle {
+    position: absolute;
+
+    right: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #86efac;
+}
+
+.password-toggle:hover {
+    color: #ffffff;
+}
+
+/* =========================================
+   REMEMBER ME & FORGOT PASSWORD
+========================================= */
+
+.login-options {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 5px;
+    margin-bottom: 26px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.remember-label input {
+    width: 15px;
+    height: 15px;
+
+    accent-color: #22c55e;
+
+    cursor: pointer;
+}
+
+.login-options a {
+    color: #86efac;
+
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.login-options a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.login-button {
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #22c55e,
+        #15803d
+    );
+
+    transition: all 0.3s ease;
+}
+
+.login-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(34, 197, 94, 0.35);
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.login-footer {
+    text-align: center;
+    margin-top: 27px;
+}
+
+.login-footer p {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.login-footer a {
+    color: #86efac;
+
+    margin-left: 5px;
+
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.login-footer span {
+    display: block;
+
+    margin-top: 20px;
+
+    color: #d1d5db;
+
+    font-size: 10px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .login-container {
+        background-attachment: scroll;
+        padding: 25px 15px;
+    }
+
+    .login-card {
+        padding: 32px 25px;
+    }
+
+    .login-heading h1 {
+        font-size: 26px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .login-card {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .login-options {
+        flex-wrap: wrap;
+    }
+
+    .login-logo img {
+        width: 150px;
+    }
+
+}
+
+/* forget password */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+.forgot-container{
+    min-height:100vh;
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+    background:
+        linear-gradient(
+            rgba(7,25,10,0.75),
+            rgba(7,25,10,0.75)
+        ),
+        url("/agri-ai-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    position:relative;
+    overflow:hidden;
+}
+
+/* Glow Effects */
+
+.forgot-container::before{
+    content:"";
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    background:rgba(34,197,94,.2);
+
+    border-radius:50%;
+
+    top:-100px;
+    left:-100px;
+
+    filter:blur(120px);
+}
+
+.forgot-container::after{
+    content:"";
+    position:absolute;
+
+    width:300px;
+    height:300px;
+
+    background:rgba(21,128,61,.2);
+
+    border-radius:50%;
+
+    right:-100px;
+    bottom:-100px;
+
+    filter:blur(120px);
+}
+
+/* Card */
+
+.forgot-container h2,
+.forgot-container p,
+.forgot-container form{
+    position:relative;
+    z-index:2;
+}
+
+.forgot-container h2{
+    width:100%;
+    max-width:450px;
+
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(20px);
+
+    border-radius:30px 30px 0 0;
+
+    text-align:center;
+
+    color:white;
+
+    padding:30px 30px 10px;
+
+    border:1px solid rgba(255,255,255,.15);
+    border-bottom:none;
+
+    font-size:30px;
+    font-weight:700;
+}
+
+.forgot-container > p{
+    width:100%;
+    max-width:450px;
+
+    background:rgba(255,255,255,.12);
+
+    color:#e5e7eb;
+
+    text-align:center;
+
+    padding:0 30px 25px;
+
+    border-left:1px solid rgba(255,255,255,.15);
+    border-right:1px solid rgba(255,255,255,.15);
+
+    line-height:1.7;
+}
+
+/* FORM CARD */
+
+.forgot-container form{
+    width:100%;
+    max-width:450px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-top:none;
+
+    padding:30px;
+
+    border-radius:0 0 30px 30px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.35);
+}
+
+/* INPUT */
+
+.forgot-container input{
+    width:100%;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+    outline:none;
+
+    margin-bottom:20px;
+
+    transition:.3s;
+}
+
+.forgot-container input::placeholder{
+    color:#d1d5db;
+}
+
+.forgot-container input:focus{
+    border-color:#4ade80;
+
+    box-shadow:
+        0 0 0 4px rgba(74,222,128,.15);
+}
+
+/* BUTTON */
+
+.forgot-container button{
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    font-size:15px;
+    font-weight:700;
+
+    color:white;
+
+    cursor:pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #22c55e,
+            #15803d
+        );
+
+    transition:.3s;
+}
+
+.forgot-container button:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(34,197,94,.35);
+}
+
+/* BACK TO LOGIN */
+
+.forgot-container form p{
+    text-align:center;
+    margin-top:20px;
+}
+
+.forgot-container a{
+    color:#86efac;
+
+    text-decoration:none;
+
+    font-weight:600;
+}
+
+.forgot-container a:hover{
+    text-decoration:underline;
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .forgot-container{
+        padding:20px;
+    }
+
+    .forgot-container h2{
+        font-size:24px;
+    }
+
+    .forgot-container form{
+        padding:22px;
+    }
+}
