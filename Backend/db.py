@@ -34,8 +34,7 @@ def load_database_env():
                 )
 
 
-# Load local .env only when available.
-# Vercel variables are read directly from os.environ.
+# Load local .env when available
 load_database_env()
 
 
@@ -47,7 +46,6 @@ def get_db_connection():
 
     try:
 
-        # Check required environment variables
         required_variables = [
             "DB_HOST",
             "DB_USER",
@@ -77,7 +75,21 @@ def get_db_connection():
         db_name = os.getenv("DB_NAME")
         db_port = int(os.getenv("DB_PORT", "3306"))
 
-        # Aiven requires SSL
+        # =====================================
+        # DEBUG DATABASE CONFIGURATION
+        # =====================================
+
+        print("========== DATABASE DEBUG ==========")
+        print("Database Host:", db_host)
+        print("Database User:", db_user)
+        print("Database Name:", db_name)
+        print("Database Port:", db_port)
+        print("====================================")
+
+        # =====================================
+        # CONNECT TO MYSQL
+        # =====================================
+
         connection = mysql.connector.connect(
 
             host=db_host,
@@ -99,28 +111,19 @@ def get_db_connection():
 
     except mysql.connector.Error as error:
 
-        print(
-            "MySQL Connection Error:",
-            error
-        )
+        print("MySQL Connection Error:", error)
 
         return None
 
     except ValueError as error:
 
-        print(
-            "Database Configuration Error:",
-            error
-        )
+        print("Database Configuration Error:", error)
 
         return None
 
     except Exception as error:
 
-        print(
-            "Unexpected Database Error:",
-            error
-        )
+        print("Unexpected Database Error:", error)
 
         return None
 
@@ -140,6 +143,12 @@ if __name__ == "__main__":
         try:
 
             cursor = connection.cursor()
+
+            cursor.execute("SELECT DATABASE()")
+
+            current_database = cursor.fetchone()
+
+            print("Connected Database:", current_database[0])
 
             cursor.execute("SHOW TABLES")
 
