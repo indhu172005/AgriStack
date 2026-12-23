@@ -13,7 +13,7 @@ function ChatBox() {
     const [loading, setLoading] = useState(false);
 
     // Vercel backend URL
-    const API_URL = "https://backend-7w6qsag50-rose-16cd.vercel.app/";
+    const API_URL = "https://backend-ten-iota-43.vercel.app";
 
     const suggestions = [
         "How to grow tomato plants?",
