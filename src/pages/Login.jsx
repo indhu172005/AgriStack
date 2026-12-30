@@ -32,7 +32,7 @@ function Login() {
             setLoading(true);
 
             const response = await fetch(
-                "https://backend-l9jsedcjr-rose-16cd.vercel.app/api/auth/login",
+                "https://backend-nnadodfkw-rose-16cd.vercel.app/api/auth/login",
                 {
                     method: "POST",
 
