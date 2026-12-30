@@ -25,14 +25,12 @@ from db import get_db_connection
 # =========================================
 
 def load_env():
-
     env_path = Path(__file__).parent / ".env"
 
     if not env_path.exists():
         return
 
     for line in env_path.read_text(encoding="utf-8").splitlines():
-
         line = line.strip()
 
         if not line or line.startswith("#") or "=" not in line:
@@ -63,14 +61,14 @@ GEMINI_MODEL = os.getenv(
 gemini_client = None
 
 if GEMINI_API_KEY:
-
     try:
         gemini_client = genai.Client(
             api_key=GEMINI_API_KEY
         )
 
-    except Exception:
+        print("Gemini client initialized.", flush=True)
 
+    except Exception:
         print("Gemini client initialization failed.", flush=True)
         traceback.print_exc()
 
@@ -82,7 +80,7 @@ if GEMINI_API_KEY:
 app = FastAPI(
     title="AgriStack API",
     description="AI-Powered Smart Agriculture Platform",
-    version="1.0.0"
+    version="1.1.0"
 )
 
 
@@ -127,7 +125,6 @@ def hash_password(password):
 def verify_password(password, stored_hash):
 
     try:
-
         salt_hex, original_hash = stored_hash.split(":")
 
         salt = bytes.fromhex(salt_hex)
@@ -144,7 +141,7 @@ def verify_password(password, stored_hash):
             original_hash
         )
 
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, AttributeError):
 
         return False
 
@@ -161,11 +158,9 @@ async def read_json(request, maximum_size=8 * 1024 * 1024):
         raise ValueError("Invalid request size")
 
     try:
-
         data = json.loads(body.decode("utf-8"))
 
     except (json.JSONDecodeError, UnicodeDecodeError):
-
         raise ValueError("Invalid JSON format")
 
     if not isinstance(data, dict):
@@ -175,13 +170,108 @@ async def read_json(request, maximum_size=8 * 1024 * 1024):
 
 
 # =========================================
+# GEMINI ERROR HANDLING
+# =========================================
+
+def get_gemini_error_status(error):
+
+    # Check common status attributes exposed by SDK errors.
+    for attribute in ("status_code", "code"):
+
+        value = getattr(error, attribute, None)
+
+        if isinstance(value, int) and 400 <= value <= 599:
+            return value
+
+    # Some SDK errors expose the HTTP response separately.
+    response = getattr(error, "response", None)
+
+    if response is not None:
+
+        value = getattr(response, "status_code", None)
+
+        if isinstance(value, int) and 400 <= value <= 599:
+            return value
+
+    return 502
+
+
+def gemini_error_response(error, feature_name):
+
+    status_code = get_gemini_error_status(error)
+
+    print(
+        f"{feature_name} Gemini error. "
+        f"HTTP status: {status_code}",
+        flush=True
+    )
+
+    traceback.print_exc()
+
+    if status_code == 503:
+
+        message = (
+            "Gemini AI is temporarily busy. "
+            "Please wait a moment and try again."
+        )
+
+    elif status_code == 429:
+
+        message = (
+            "Gemini request limit reached. "
+            "Please wait before trying again."
+        )
+
+    elif status_code == 504:
+
+        message = (
+            "Gemini took too long to respond. "
+            "Please try again."
+        )
+
+    elif status_code == 401 or status_code == 403:
+
+        message = (
+            "Gemini authentication failed. "
+            "Please check the backend API configuration."
+        )
+
+    elif status_code == 400:
+
+        message = (
+            "Gemini could not process this request. "
+            "Please check your input and try again."
+        )
+
+    else:
+
+        status_code = 502
+
+        message = (
+            "The AI service is temporarily unavailable. "
+            "Please try again later."
+        )
+
+    return JSONResponse(
+        status_code=status_code,
+        content={
+            "success": False,
+            "message": message,
+            "error_type": "gemini_service_error"
+        }
+    )
+
+
+# =========================================
 # GEMINI RESPONSE HELPER
 # =========================================
 
 def generate_ai_response(prompt, system_instruction):
 
     if gemini_client is None:
-        raise RuntimeError("Gemini API key is not configured")
+        raise RuntimeError(
+            "Gemini API key is not configured"
+        )
 
     response = gemini_client.models.generate_content(
         model=GEMINI_MODEL,
@@ -196,7 +286,9 @@ def generate_ai_response(prompt, system_instruction):
     answer = response.text
 
     if not answer or not answer.strip():
-        raise RuntimeError("Gemini returned an empty response")
+        raise RuntimeError(
+            "Gemini returned an empty response"
+        )
 
     return answer.strip()
 
@@ -641,17 +733,11 @@ Response instructions:
             }
         )
 
-    except Exception:
+    except Exception as error:
 
-        print("GEMINI CHAT ERROR:", flush=True)
-        traceback.print_exc()
-
-        return JSONResponse(
-            status_code=500,
-            content={
-                "success": False,
-                "message": "Gemini request failed. Check Vercel Runtime Logs."
-            }
+        return gemini_error_response(
+            error,
+            "GEMINI CHAT"
         )
 
 
@@ -812,14 +898,16 @@ crop, disease, confidence, symptoms, treatment, prevention.
         answer = response.text
 
         if not answer:
-
-            raise RuntimeError("Gemini returned an empty image analysis")
+            raise RuntimeError(
+                "Gemini returned an empty image analysis"
+            )
 
         result = json.loads(answer)
 
         if not isinstance(result, dict):
-
-            raise ValueError("Invalid AI analysis response")
+            raise ValueError(
+                "Invalid AI analysis response"
+            )
 
         required_fields = [
             "crop",
@@ -859,15 +947,10 @@ crop, disease, confidence, symptoms, treatment, prevention.
             }
         )
 
-    except Exception:
+    except Exception as error:
 
-        print("CROP DISEASE ERROR:", flush=True)
-        traceback.print_exc()
-
-        return JSONResponse(
-            status_code=500,
-            content={
-                "success": False,
-                "message": "Crop analysis failed. Check Vercel Runtime Logs."
-            }
+        return gemini_error_response(
+            error,
+            "CROP DISEASE"
         )
+
