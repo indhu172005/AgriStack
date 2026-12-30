@@ -4,7 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import "../styles/Registration.css";
 
 function Register() {
-
     const navigate = useNavigate();
 
     const [name, setName] = useState("");
@@ -16,7 +15,6 @@ function Register() {
     const [loading, setLoading] = useState(false);
 
     async function SubmitDetails(event) {
-
         event.preventDefault();
 
         if (name.trim() === "") {
@@ -45,11 +43,10 @@ function Register() {
         }
 
         try {
-
             setLoading(true);
 
             const response = await fetch(
-               "https://backend-nnadodfkw-rose-16cd.vercel.app/api/auth/register",
+                "https://backend-nnadodfkw-rose-16cd.vercel.app/api/auth/register",
                 {
                     method: "POST",
 
@@ -69,50 +66,62 @@ function Register() {
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-
                 window.alert(
                     data.message || "Registration failed. Please try again."
                 );
-
                 return;
             }
 
-            window.alert("Registration Successful! Welcome to AgriStack.");
+            // Get registered user details
+            const registeredUser = data.user;
+
+            if (!registeredUser || !registeredUser.name) {
+                window.alert("Registration successful, but user details were not received. Please log in.");
+                navigate("/login");
+                return;
+            }
+
+            // Clear previous user data
+            localStorage.removeItem("agr_user");
+            sessionStorage.removeItem("agr_user");
+
+            // Save registered user information
+            sessionStorage.setItem(
+                "agr_user",
+                JSON.stringify(registeredUser)
+            );
+
+            // Notify Navbar that user has logged in
+            window.dispatchEvent(new Event("userLogin"));
+
+            // Personalized registration alert
+            window.alert(
+                `Registration Successful! Welcome to AgriStack, ${registeredUser.name}!`
+            );
 
             // Clear form fields
-
             setName("");
             setEmail("");
             setPassword("");
             setConfirmPassword("");
             setPhone("");
 
-            // Navigate to Login page
+            // Navigate to Home page
+            navigate("/");
 
-            navigate("/login");
-
-        }
-
-        catch (error) {
-
+        } catch (error) {
             console.error("Registration Error:", error);
 
             window.alert(
                 "Unable to connect to the server. Please check your Python backend."
             );
 
-        }
-
-        finally {
-
+        } finally {
             setLoading(false);
-
         }
-
     }
 
     return (
-
         <div className="register-page">
 
             <div className="register-container">
@@ -124,11 +133,8 @@ function Register() {
                     <div className="register-card">
 
                         <Link to="/" className="register-brand">
-
                             <span className="brand-dot"></span>
-
                             Agri<span>Stack</span>
-
                         </Link>
 
                         <div className="register-heading">
@@ -315,9 +321,7 @@ function Register() {
             </div>
 
         </div>
-
     );
-
 }
 
 export default Register;

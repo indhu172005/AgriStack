@@ -4,50 +4,46 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import "../styles/Navbar.css";
 
 function Navbar() {
-
     const navigate = useNavigate();
 
     const [user, setUser] = useState(null);
 
     // Get logged-in user information
     function getUser() {
-
         const userData =
             localStorage.getItem("agr_user") ||
             sessionStorage.getItem("agr_user");
 
         if (userData) {
             try {
-                setUser(JSON.parse(userData));
+                const parsedUser = JSON.parse(userData);
+                setUser(parsedUser);
             } catch (error) {
-                console.error("Invalid user data");
+                console.error("Invalid user data:", error);
                 setUser(null);
+                localStorage.removeItem("agr_user");
+                sessionStorage.removeItem("agr_user");
             }
         } else {
             setUser(null);
         }
     }
 
+    // Check user and listen for authentication changes
     useEffect(() => {
-
         getUser();
 
-        // Listen for login event
         window.addEventListener("userLogin", getUser);
-
-        // Listen for logout event
         window.addEventListener("userLogout", getUser);
 
         return () => {
             window.removeEventListener("userLogin", getUser);
             window.removeEventListener("userLogout", getUser);
         };
-
     }, []);
 
     // Logout function
     function handleLogout() {
-
         localStorage.removeItem("agr_user");
         sessionStorage.removeItem("agr_user");
 
@@ -58,11 +54,9 @@ function Navbar() {
         window.alert("Logged out successfully!");
 
         navigate("/login");
-
     }
 
     return (
-
         <header className="agr-navbar">
 
             <div className="agr-nav-container">
@@ -135,9 +129,7 @@ function Navbar() {
                     {/* USER AUTHENTICATION */}
 
                     {user ? (
-
                         <>
-
                             <span className="agr-nav-link">
                                 Welcome, {user.name}!
                             </span>
@@ -149,13 +141,9 @@ function Navbar() {
                             >
                                 Logout
                             </button>
-
                         </>
-
                     ) : (
-
                         <>
-
                             <NavLink
                                 to="/register"
                                 className={({ isActive }) =>
@@ -173,9 +161,7 @@ function Navbar() {
                             >
                                 Login
                             </NavLink>
-
                         </>
-
                     )}
 
                 </nav>
@@ -183,9 +169,7 @@ function Navbar() {
             </div>
 
         </header>
-
     );
-
 }
 
 export default Navbar;
