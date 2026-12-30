@@ -1,9 +1,6 @@
 
-[build]
-  command = "npm run build"
-  publish = "dist"
-
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
+  from = "/api/*"
+  to = "https://backend-nnadodfkw-rose-16cd.vercel.app/api/:splat"
   status = 200
+  force = true
