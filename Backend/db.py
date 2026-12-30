@@ -34,12 +34,11 @@ def load_database_env():
                 )
 
 
-# Load local .env when available
 load_database_env()
 
 
 # =========================================
-# MYSQL DATABASE CONNECTION
+# MYSQL / TIDB DATABASE CONNECTION
 # =========================================
 
 def get_db_connection():
@@ -68,28 +67,33 @@ def get_db_connection():
 
             return None
 
-        # Read database configuration
+        # Database configuration
         db_host = os.getenv("DB_HOST")
         db_user = os.getenv("DB_USER")
         db_password = os.getenv("DB_PASSWORD")
         db_name = os.getenv("DB_NAME")
-        db_port = int(os.getenv("DB_PORT", "3306"))
+        db_port = int(os.getenv("DB_PORT", "4000"))
 
-        # =====================================
-        # DEBUG DATABASE CONFIGURATION
-        # =====================================
+        # CA certificate path
+        ca_certificate = (
+            Path(__file__).parent / "tidb-ca.pem"
+        )
 
-        print("========== DATABASE DEBUG ==========")
+        if not ca_certificate.exists():
+
+            print("TiDB CA certificate not found:", ca_certificate)
+
+            return None
+
+        # Safe configuration logs
+        print("========== DATABASE CONFIGURATION ==========")
         print("Database Host:", db_host)
         print("Database User:", db_user)
         print("Database Name:", db_name)
         print("Database Port:", db_port)
-        print("====================================")
+        print("============================================")
 
-        # =====================================
-        # CONNECT TO MYSQL
-        # =====================================
-
+        # Secure TiDB connection
         connection = mysql.connector.connect(
 
             host=db_host,
@@ -98,20 +102,22 @@ def get_db_connection():
             database=db_name,
             port=db_port,
 
-            ssl_disabled=False,
+            ssl_ca=str(ca_certificate),
+            ssl_verify_cert=True,
+            ssl_verify_identity=True,
 
             connection_timeout=20,
             autocommit=False
 
         )
 
-        print("AgriStack MySQL Connected Successfully!")
+        print("AgriStack TiDB Connected Successfully!")
 
         return connection
 
     except mysql.connector.Error as error:
 
-        print("MySQL Connection Error:", error)
+        print("Database Connection Error:", error)
 
         return None
 
