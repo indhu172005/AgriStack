@@ -35,12 +35,14 @@ function Login() {
                 "https://backend-l9jsedcjr-rose-16cd.vercel.app/api/auth/login",
                 {
                     method: "POST",
+
                     headers: {
                         "Content-Type": "application/json"
                     },
+
                     body: JSON.stringify({
                         email: email.trim(),
-                        password: password
+                        password
                     })
                 }
             );
@@ -49,7 +51,10 @@ function Login() {
 
             if (!response.ok || !data.success) {
 
-                window.alert(data.message || "Login failed. Please try again.");
+                window.alert(
+                    data.message || "Login failed. Please try again."
+                );
+
                 return;
             }
 
@@ -65,6 +70,9 @@ function Login() {
             } else {
                 sessionStorage.setItem("agr_user", userData);
             }
+
+            // Notify Navbar about successful login
+            window.dispatchEvent(new Event("userLogin"));
 
             window.alert("Welcome Back to AgriStack!");
 
@@ -96,10 +104,12 @@ function Login() {
                 {/* LOGO */}
 
                 <div className="login-logo">
+
                     <img
                         src="/AgriStack Smart Farming Logo.png"
                         alt="AgriStack Logo"
                     />
+
                 </div>
 
                 {/* HEADING */}
@@ -128,7 +138,9 @@ function Login() {
                         <input
                             type="email"
                             value={email}
-                            onChange={(event) => setEmail(event.target.value)}
+                            onChange={(event) =>
+                                setEmail(event.target.value)
+                            }
                             placeholder="Enter your email address"
                             required
                         />
@@ -146,7 +158,9 @@ function Login() {
                             <input
                                 type={show ? "text" : "password"}
                                 value={password}
-                                onChange={(event) => setPassword(event.target.value)}
+                                onChange={(event) =>
+                                    setPassword(event.target.value)
+                                }
                                 placeholder="Enter your password"
                                 required
                             />
@@ -163,7 +177,7 @@ function Login() {
 
                     </div>
 
-                    {/* REMEMBER ME AND FORGOT PASSWORD */}
+                    {/* REMEMBER ME */}
 
                     <div className="login-options">
 
@@ -172,7 +186,9 @@ function Login() {
                             <input
                                 type="checkbox"
                                 checked={remember}
-                                onChange={(event) => setRemember(event.target.checked)}
+                                onChange={(event) =>
+                                    setRemember(event.target.checked)
+                                }
                             />
 
                             Remember Me
@@ -197,7 +213,9 @@ function Login() {
                         disabled={loading}
                     >
 
-                        {loading ? "Logging in..." : "Login to AgriStack →"}
+                        {loading
+                            ? "Logging in..."
+                            : "Login to AgriStack →"}
 
                     </button>
 
@@ -209,7 +227,9 @@ function Login() {
 
                     <p>
                         Don't have an account?
-                        <Link to="/register"> Create Account </Link>
+                        <Link to="/register">
+                            {" "}Create Account
+                        </Link>
                     </p>
 
                     <span>

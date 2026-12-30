@@ -88,7 +88,7 @@ const features = [
     },
     {
         icon: "🛒",
-        number: "12",
+        number: "11",
         category: "AGRI STORE",
         title: "Find Agricultural Stores",
         text: "Discover nearby agricultural stores for seeds, fertilizers, pesticides, and farming equipment.",
@@ -96,7 +96,7 @@ const features = [
     },
     {
         icon: "🧪",
-        number: "15",
+        number: "12",
         category: "SOIL HEALTH",
         title: "Understand Your Soil",
         text: "Explore soil properties, nutrient requirements, and suitable crops for your land.",
